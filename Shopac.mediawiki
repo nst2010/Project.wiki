@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+![14427](https://github.com/user-attachments/assets/6c36bf0f-167c-448c-84b9-26dfc3a9ff85)
+
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Game - Nạp Thẻ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+    header {
+      background: #fff;
+      padding: 10px 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      font-size: 20px;
+      color: #0b74ff;
+      margin: 0;
+    }
+    nav a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: #444;
+    }
+    .banner {
+      text-align: center;
+      padding: 20px;
+    }
+    .banner button {
+      background: #0b74ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      padding: 10px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+    }
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .card h4 {
+      margin: 10px 0 4px;
+    }
+    .topup {
+      background: #fff;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .topup h2 {
+      color: #0b74ff;
+    }
+    .topup form {
+      display: grid;
+      gap: 10px;
+      max-width: 400px;
+    }
+    .topup input, .topup select, .topup button {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    .topup button {
+      background: #0b74ff;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ShopT1 Clone</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#topup">Nạp thẻ</a>
+      <a href="#games">Tài khoản</a>
+    </nav>
+  </header>
+
+  <div class="banner">
+    <button onclick="document.getElementById('topup').scrollIntoView({behavior:'smooth'})">
+      💳 Nạp thẻ ngay
+    </button>
+  </div>
+
+  <section id="games">
+    <h2 style="padding:0 20px;">Kho Nick Liên Quân</h2>
+    <div class="products">
+      <div class="card">
+        <img src="https://via.placeholder.com/150x120?text=LQ1" alt="">
+        <h4>Nick Liên Quân 1</h4>
+        <p>Giá: 50.000đ</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/150x120?text=LQ2" alt="">
+        <h4>Nick Liên Quân 2</h4>
+        <p>Giá: 100.000đ</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/150x120?text=FF" alt="">
+        <h4>Acc Free Fire</h4>
+        <p>Giá: 70.000đ</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="topup" class="topup">
+    <h2>💳 Nạp thẻ</h2>
+    <form onsubmit="return fakeSubmit(event)">
+      <select required>
+        <option value=\"\">-- Chọn loại thẻ --</option>
+        <option>Viettel</option>
+        <option>Mobifone</option>
+        <option>Vinaphone</option>
+      </select>
+      <input type=\"text\" placeholder=\"Mã thẻ\" required />
+      <input type=\"text\" placeholder=\"Số seri\" required />
+      <input type=\"number\" placeholder=\"Mệnh giá (VNĐ)\" required />
+      <button type=\"submit\">Nạp ngay</button>
+    </form>
+    <p id=\"result\" style=\"color:green;margin-top:10px;\"></p>
+  </section>
+
+  <footer>
+    © 2025 Shop Game Clone - Giao diện minh họa
+  </footer>
+
+  <script>
+    function fakeSubmit(e) {
+      e.preventDefault();
+      document.getElementById('result').innerText = '✅ Nạp thẻ thành công (giả lập)!';
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
